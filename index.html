@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .book-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .remove-btn {
+            background: red;
+            margin-top: 10px;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Library Management System</h1>
+
+    <!-- Search -->
+    <input type="text" id="searchInput" placeholder="Search books..." onkeyup="searchBooks()">
+
+    <!-- Add Book Form -->
+    <form onsubmit="addBook(event)">
+        <input type="text" id="title" placeholder="Book Title" required>
+        <input type="text" id="author" placeholder="Author Name" required>
+        <button type="submit">Add Book</button>
+    </form>
+
+    <!-- Book List -->
+    <div class="book-list" id="bookList"></div>
+</div>
+
+<script>
+    let books = [
+        { id: 1, title: "Clean Code", author: "Robert C. Martin" },
+        { id: 2, title: "Atomic Habits", author: "James Clear" }
+    ];
+
+    function displayBooks(bookArray) {
+        const bookList = document.getElementById("bookList");
+        bookList.innerHTML = "";
+
+        if (bookArray.length === 0) {
+            bookList.innerHTML = "<p>No books found</p>";
+            return;
+        }
+
+        bookArray.forEach(book => {
+            bookList.innerHTML += `
+                <div class="book-card">
+                    <h3>${book.title}</h3>
+                    <p>${book.author}</p>
+                    <button class="remove-btn" onclick="removeBook(${book.id})">Remove</button>
+                </div>
+            `;
+        });
+    }
+
+    function addBook(event) {
+        event.preventDefault();
+
+        const title = document.getElementById("title").value;
+        const author = document.getElementById("author").value;
+
+        books.push({
+            id: Date.now(),
+            title,
+            author
+        });
+
+        displayBooks(books);
+        event.target.reset();
+    }
+
+    function removeBook(id) {
+        books = books.filter(book => book.id !== id);
+        displayBooks(books);
+    }
+
+    function searchBooks() {
+        const query = document.getElementById("searchInput").value.toLowerCase();
+        const filteredBooks = books.filter(book =>
+            book.title.toLowerCase().includes(query)
+        );
+        displayBooks(filteredBooks);
+    }
+
+    displayBooks(books);
+</script>
+
+</body>
+</html>
